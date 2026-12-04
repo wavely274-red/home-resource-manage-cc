@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Obsidian 本地状态
+vault/.obsidian/workspace*.json
+vault/.obsidian/plugins/
+vault/.trash/
+
+# 生成物
+vault/仪表盘/家庭资产.ics

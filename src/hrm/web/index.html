@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>家庭资产</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/overview">🏠 <span>家庭资产</span></a>
+    <nav class="tabs" id="tabs">
+      <a href="#/overview" data-route="overview">总览</a>
+      <a href="#/assets" data-route="assets">资产</a>
+      <a href="#/calendar" data-route="calendar">付费日历</a>
+      <a href="#/budget" data-route="budget">预算</a>
+    </nav>
+    <div class="top-actions">
+      <span class="sync-state" id="sync-state" title="页面每隔几秒检查知识库是否有变化"></span>
+      <button class="btn ghost" id="btn-sync" title="把自动续费的付费日/到期日顺延写回笔记，并刷新报告">同步</button>
+      <button class="btn primary" id="btn-new">＋ 新增</button>
+    </div>
+  </header>
+
+  <main id="view" class="view" aria-live="polite">
+    <div class="empty">加载中…</div>
+  </main>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" hidden aria-label="资产详情"></aside>
+
+  <dialog class="modal" id="modal"></dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <datalist id="dl-categories"></datalist>
+  <datalist id="dl-currencies"></datalist>
+  <datalist id="dl-budgetcats"></datalist>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>

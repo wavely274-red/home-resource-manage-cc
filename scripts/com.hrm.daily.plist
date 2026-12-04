@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  每天 09:00 刷新报告/日历并弹出系统通知。
+  安装：把下面两处 /path/to 改成实际路径后执行
+    cp scripts/com.hrm.daily.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.hrm.daily.plist
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.hrm.daily</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>/path/to/home-resource-manage-cc/scripts/daily.sh</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HRM_VAULT</key>
+    <string>/path/to/your/obsidian/vault</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>9</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/tmp/hrm-daily.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/hrm-daily.log</string>
+</dict>
+</plist>
